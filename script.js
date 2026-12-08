@@ -269,32 +269,33 @@ function update(dt) {
     ball.vx += offset * 3.25;
     ball.vx = clamp(ball.vx, -7.5, 7.5);
 
-// レベル4以降：ランダムな横方向の変化
 const currentLevel = 1 + Math.floor(score / 10);
 
 if (currentLevel >= 4) {
   // レベルが上がるほど特殊バウンドの確率が上昇
   const chance = Math.min(
-    0.30 + (currentLevel - 4) * 0.08,
-    0.65
+    0.30 + (currentLevel - 4) * 0.05,
+    0.85
   );
 
   if (Math.random() < chance) {
-    // 左右ランダムにボールを押し出す
     const direction = Math.random() < 0.5 ? -1 : 1;
 
-    // レベルが高いほど横方向の力も強くなる
-    const power = 1.3 + Math.min(
-      (currentLevel - 4) * 0.35,
-      2.2
-    );
+    // レベル9以降も徐々に強くなる
+    const power = 1.3 + (currentLevel - 4) * 0.3;
 
     ball.vx += direction * power;
   }
 
-  // 横方向の速度を制限
-  ball.vx = clamp(ball.vx, -8.5, 8.5);
+  // 横方向の速度制限もレベルに応じて上昇
+  const maxSpeed = Math.min(
+    8.5 + (currentLevel - 4) * 0.4,
+    14
+  );
+
+  ball.vx = clamp(ball.vx, -maxSpeed, maxSpeed);
 }
+
 
     
     if (Math.abs(offset) < 0.22) {
