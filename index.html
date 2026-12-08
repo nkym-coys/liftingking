@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KEEPY UP CHALLENGE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="logo">KU<span>.</span></div>
+      <div>
+        <p class="eyebrow">A LITTLE FOOTBALL CHALLENGE</p>
+        <h1>KEEPY UP <span>CHALLENGE</span></h1>
+      </div>
+      <div class="best">
+        <small>PERSONAL BEST</small>
+        <strong id="bestScore">0</strong>
+      </div>
+    </header>
+
+    <section class="game">
+      <div class="hud">
+        <div>
+          <small>SCORE</small>
+          <strong id="score">0</strong>
+        </div>
+        <div class="level">
+          <span id="level">LEVEL 01</span>
+          <div class="speed-track"><i id="speedBar"></i></div>
+        </div>
+        <div id="status">READY</div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="900" height="560"></canvas>
+
+        <div class="overlay" id="startOverlay">
+          <div class="panel">
+            <p class="eyebrow">CHOOSE YOUR KIT</p>
+            <h2>READY TO<br><em>KEEP IT UP?</em></h2>
+            <p>頭でボールを弾き続けて、自己ベストを更新しよう。</p>
+
+            <div class="kits">
+              <button class="kit active" data-kit="blue">
+                <i class="shirt blue"></i>BLUE
+              </button>
+              <button class="kit" data-kit="red">
+                <i class="shirt red"></i>RED
+              </button>
+              <button class="kit" data-kit="white">
+                <i class="shirt white"></i>WHITE
+              </button>
+              <button class="kit" data-kit="black">
+                <i class="shirt black"></i>BLACK
+              </button>
+              <button class="kit" data-kit="green">
+                <i class="shirt green"></i>GREEN
+              </button>
+            </div>
+
+            <button class="start-btn" id="startBtn">
+              START GAME <span>↗</span>
+            </button>
+            <small class="hint">マウスを左右に動かして選手を操作</small>
+          </div>
+        </div>
+
+        <div class="overlay hidden" id="gameOverOverlay">
+          <div class="panel">
+            <p class="eyebrow">FULL TIME</p>
+            <h2>GAME<br><em>OVER.</em></h2>
+
+            <div class="result">
+              <small>YOUR SCORE</small>
+              <strong id="finalScore">0</strong>
+            </div>
+
+            <p id="recordMessage"></p>
+
+            <div class="submit-area">
+              <label for="nickname">ENTER YOUR NICKNAME</label>
+              <input
+                id="nickname"
+                type="text"
+                maxlength="16"
+                placeholder="Your name"
+                autocomplete="nickname"
+              >
+              <button class="start-btn" id="submitScoreBtn">
+                SUBMIT SCORE <span>↗</span>
+              </button>
+              <p id="submitMessage" class="submit-message"></p>
+            </div>
+
+            <button class="retry-btn" id="retryBtn">
+              TRY AGAIN
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="game-footer">
+        <span>01 MOVE LEFT / RIGHT</span>
+        <span>02 KEEP THE BALL AIRBORNE</span>
+        <span>03 DON'T LET IT DROP</span>
+      </footer>
+    </section>
+
+    <section class="ranking-section">
+      <div class="ranking-heading">
+        <div>
+          <p class="eyebrow">GLOBAL COMPETITION</p>
+          <h2>WORLD <span>RANKING</span></h2>
+        </div>
+        <button id="refreshRankingBtn" class="refresh-btn">
+          ↻ REFRESH
+        </button>
+      </div>
+
+      <p id="rankingStatus" class="ranking-status">
+        LOADING RANKING...
+      </p>
+
+      <ol id="rankingList" class="ranking-list"></ol>
+    </section>
+
+    <footer class="page-footer">
+      <span>KEEPY UP CHALLENGE</span>
+      <span>MADE FOR FOOTBALL LOVERS.</span>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
